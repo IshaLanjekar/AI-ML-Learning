@@ -1,6 +1,10 @@
 import pandas as pd
+from pathlib import Path
+
+# Resolve paths relative to this script so the CSV is found when run from any cwd
+BASE_DIR = Path(__file__).resolve().parent
 # Load dataset
-df = pd.read_csv("student_scores.csv")
+df = pd.read_csv(BASE_DIR / "student_scores.csv")
 print("Original Dataset")
 print(df)
 
@@ -27,6 +31,6 @@ print("\nClean Dataset:")
 print(df)
 
 # Save cleaned dataset
-df.to_csv("clean_student_scores.csv", index=False)
+df.to_csv(BASE_DIR / "clean_student_scores.csv", index=False)
 
 print("\nClean dataset saved successfully!")
