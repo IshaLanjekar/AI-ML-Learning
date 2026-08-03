@@ -1,8 +1,6 @@
 import pandas as pd
-
 # Load dataset
 df = pd.read_csv("student_scores.csv")
-
 print("Original Dataset")
 print(df)
 
